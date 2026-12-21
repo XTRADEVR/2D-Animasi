@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Gambar 2D</title>
+<style>
+:root{--bg:#eef1fb;--card:#fff;--ink:#1d2150;--line:#1d2150;--acc:#ff5d8f}
+@media(prefers-color-scheme:dark){:root{--bg:#171a38;--card:#222650;--ink:#eef1fb;--line:#8d95d6;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1{margin:0 0 16px;font-size:2rem}
+label{display:block;margin:12px 0 4px;font-weight:600}
+textarea,select,input,button{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:10px}
+button{margin-top:16px;background:var(--acc);color:#1d2150;font-weight:700;cursor:pointer;box-shadow:4px 4px 0 var(--line)}
+button:disabled{opacity:.6;cursor:wait}
+#batal{background:var(--card);color:var(--ink)}
+figure{margin:24px 0;padding:8px;background:var(--card);border:2px solid var(--line);border-radius:8px}
+img{display:block;width:100%}
+figcaption{padding-top:8px;font-size:.9rem;overflow-wrap:anywhere}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Studio Gambar 2D</h1>
+<label for="prompt">Prompt (bahasa Inggris lebih akurat)</label>
+<textarea id="prompt" rows="4" placeholder="a girl with black hair and red scarf, holding an old key, rainy city"></textarea>
+<label for="gaya">Gaya</label>
+<select id="gaya">
+<option value="2D anime illustration, clean lineart, cel shading">Anime 2D</option>
+<option value="2D flat cartoon, bold outlines, flat colors">Kartun flat</option>
+<option value="2D children's storybook illustration, soft colors">Buku cerita anak</option>
+<option value="2D comic book art, inked lines">Komik</option>
+</select>
+<label for="ukuran">Ukuran</label>
+<select id="ukuran">
+<option value="512x512">Kotak 512×512</option>
+<option value="448x640">Tegak (Shorts) 448×640</option>
+<option value="640x448">Lebar 640×448</option>
+</select>
+<label for="model">Model</label>
+<select id="model"><option value="">Otomatis (paling cepat)</option></select>
+<label for="key">API key AI Horde (opsional, antrean lebih cepat)</label>
+<input id="key" type="password" placeholder="Kosongkan untuk mode anonim">
+<button id="buat">Buat gambar</button>
+<button id="batal" hidden>Batalkan</button>
+<p id="status" role="status"></p>
+<div id="hasil"></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
